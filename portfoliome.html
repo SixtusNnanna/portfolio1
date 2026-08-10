@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sixtus Omeje — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1417;
+    --surface: #151C21;
+    --surface-2: #1B242A;
+    --border: #263039;
+    --text: #E4E9EC;
+    --text-muted: #7C8891;
+    --text-dim: #4E5860;
+    --accent: #E8A33D;
+    --accent-dim: #4A3A1D;
+    --ok: #5FB889;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    background-attachment: fixed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,20,23,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
+  .logo { font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 0.02em; }
+  .logo .dot { color: var(--accent); }
+  .navlinks { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
+  .navlinks a { text-decoration: none; transition: color 0.15s; }
+  .navlinks a:hover { color: var(--accent); }
+
+  /* HERO / TERMINAL */
+  header.hero { padding: 72px 0 56px; }
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .term-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--text-dim); }
+  .term-title { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--text-muted); }
+  .term-body { padding: 22px 22px 26px; font-family: var(--mono); font-size: 14px; }
+  .term-line { display: flex; gap: 10px; margin-bottom: 6px; opacity: 0; animation: rise 0.4s ease forwards; }
+  .term-line .prompt { color: var(--accent); }
+  .term-line .out { color: var(--text-muted); }
+  .term-line.l1 { animation-delay: 0.1s; }
+  .term-line.l2 { animation-delay: 0.5s; }
+  .term-line.l3 { animation-delay: 0.9s; }
+  .term-line.l4 { animation-delay: 1.3s; }
+  .term-line.l5 { animation-delay: 1.7s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  h1.title {
+    font-family: var(--mono);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    margin-top: 32px;
+    letter-spacing: -0.01em;
+  }
+  h1.title .accent { color: var(--accent); }
+  .subtitle { color: var(--text-muted); font-size: 16px; margin-top: 10px; max-width: 52ch; }
+
+  /* SECTION LABELS */
+  .section { padding: 52px 0; border-top: 1px solid var(--border); }
+  .section-label {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 22px;
+  }
+  .section-label::before { content: '#'; color: var(--text-dim); }
+  .section-label .path { color: var(--text-dim); font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+  /* STACK */
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .stack-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .stack-group .grp-title { font-family: var(--mono); font-size: 12px; color: var(--text-dim); margin-bottom: 10px; }
+  .stack-group ul { list-style: none; }
+  .stack-group li {
+    font-family: var(--mono); font-size: 13.5px; color: var(--text);
+    padding: 4px 0; display: flex; align-items: center; gap: 8px;
+  }
+  .stack-group li::before { content: '›'; color: var(--accent); }
+
+  /* PROJECTS AS ROUTES */
+  .routes { display: flex; flex-direction: column; gap: 14px; }
+  .route {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    transition: border-color 0.15s, transform 0.15s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .route:hover { border-color: var(--accent-dim); transform: translateX(2px); }
+  .route-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .method { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ok); border: 1px solid var(--ok); border-radius: 4px; padding: 2px 7px; }
+  .route-path { font-family: var(--mono); font-size: 14px; color: var(--text); }
+  .status { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+  .route-desc { font-size: 14.5px; color: var(--text-muted); margin-bottom: 10px; }
+  .route-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-family: var(--mono); font-size: 11px; color: var(--accent); background: var(--accent-dim); padding: 2px 8px; border-radius: 3px; }
+
+  /* CONTACT */
+  .contact-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 24px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .contact-row { display: flex; gap: 10px; padding: 6px 0; flex-wrap: wrap; }
+  .contact-key { color: var(--text-dim); min-width: 90px; }
+  .contact-val a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  .contact-val a:hover { border-bottom-color: var(--accent); }
+
+  footer { padding: 32px 0 48px; text-align: center; font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+
+  @media (max-width: 560px) {
+    .navlinks { gap: 16px; font-size: 12px; }
+    .term-body { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">sixtus<span class="dot">.</span>omeje</div>
+    <div class="navlinks">
+      <a href="#stack">stack</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar">
+        <div class="term-dot"></div><div class="term-dot"></div><div class="term-dot"></div>
+        <span class="term-title">sixtus-omeje — zsh</span>
+      </div>
+      <div class="term-body">
+        <div class="term-line l1"><span class="prompt">$</span><span>whoami</span></div>
+        <div class="term-line l2"><span class="out">sixtus-omeje — backend engineer, 3y</span></div>
+        <div class="term-line l3"><span class="prompt">$</span><span>uptime</span></div>
+        <div class="term-line l4"><span class="out">available for new roles — response time &lt; 24h</span></div>
+        <div class="term-line l5"><span class="prompt">$</span><span class="out">_</span></div>
+      </div>
+    </div>
+
+    <h1 class="title">Backend systems that <span class="accent">stay up</span> at 3am.</h1>
+    <p class="subtitle">I build APIs, data pipelines, and infrastructure that don't page anyone at night. Currently focused on distributed systems and developer tooling.</p>
+  </div>
+</header>
+
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-label">stack <span class="path">/ ls stack/</span></div>
+    <div class="stack-grid">
+      <div class="stack-group">
+        <div class="grp-title">language</div>
+        <ul>
+          <li>Python</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <div class="grp-title">frameworks</div>
+        <ul>
+          <li>FastAPI</li>
+          <li>SQLAlchemy</li>
+          <li>SQLModel</li>
+          <li>Pydantic</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <div class="grp-title">async &amp; auth</div>
+        <ul>
+          <li>Celery</li>
+          <li>Redis</li>
+          <li>JWT Auth</li>
+          <li>ItsDangerous</li>
+        </ul>
+      </div>
+      <div class="stack-group">
+        <div class="grp-title">data &amp; infra</div>
+        <ul>
+          <li>PostgreSQL</li>
+          <li>Docker</li>
+          <li>CI/CD</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-label">projects <span class="path">/ GET /projects</span></div>
+    <div class="routes">
+
+      <a class="route" href="https://habittracker-backend-1-1.onrender.com/scalars" target="_blank" rel="noopener">
+        <div class="route-head">
+          <span class="method">GET</span>
+          <span class="route-path">/projects/habit-tracker</span>
+          <span class="status">200 OK</span>
+        </div>
+        <p class="route-desc">An async backend API for tracking habits and daily progres, Designed and built to reflect real production patterns:ownership-scoped access control, email verification, structured logging, and automated tests.</p>
+        <div class="route-tags"><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">FastAPI</span></div>
+      </a>
+
+      <a class="route" href="#" target="_blank" rel="noopener">
+        <div class="route-head">
+          <span class="method">GET</span>
+          <span class="route-path">/projects/https://github.com/SixtusNnanna/UrlShortner</span>
+          <span class="status">200 OK</span>
+        </div>
+        <p class="route-desc">A production-style URL shortening service built with FastAPI and async SQLAlchemy — featuring click tracking and real-time analytics on every redirect.
+</p>
+        <div class="route-tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span></div>
+      </a>
+
+      <a class="route" href=" https://boma-project-2-0.onrender.com/docs" target="_blank" rel="noopener">
+        <div class="route-head">
+          <span class="method">GET</span>
+          <span class="route-path">/projects/inventory-order-management-system</span>
+          <span class="status">200 OK</span>
+        </div>
+        <p class="route-desc">Inventory Management system that helps manage orders, stock in the inventory and inventories in warehousew</p>
+        <div class="route-tags"><span class="tag">FastAPI</span><span class="tag">JWT</span><span class="tag">PostgreSQL</span></div>
+      </a>
+
+      <a class="route" href="https://github.com/SixtusNnanna/Movie_listing_API" target="_blank" rel="noopener">
+        <div class="route-head">
+          <span class="method">GET</span>
+          <span class="route-path">/projects/Movie Listing</span>
+          <span class="status">200 OK</span>
+        </div>
+        <p class="route-desc">A production ready RESTful API for managing movies, user interactions, and community engagement</p>
+        <div class="route-tags"><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Docker</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-label">contact <span class="path">/ POST /contact</span></div>
+    <div class="contact-block">
+      <div class="contact-row"><span class="contact-key">email</span><span class="contact-val"><a href="mailto:omejesixtusnnanna@yahoo.com">omejesixtusnnanna@yahoo.com</a></span></div>
+      <div class="contact-row"><span class="contact-key">github</span><span class="contact-val"><a href="https://github.com/SixtusNnanna" target="_blank" rel="noopener">github.com/SixtusNnanna</a></span></div>
+      <div class="contact-row"><span class="contact-key">linkedin</span><span class="contact-val"><a href="https://linkedin.com/in/62s" target="_blank" rel="noopener">linkedin.com/in/62s</a></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 sixtus omeje</footer>
+
+</body>
+</html>
